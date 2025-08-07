@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Budget Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="container">
+    <div class="reset-icon" onclick="resetAll()" title="Reset">&#x21bb;</div>
+
+    <div class="balance-box">
+      <h2>Balance</h2>
+      <div class="balance-item">
+        <span>Salary</span>
+        <span id="salary-btn" onclick="enterSalary()">+</span>
+      </div>
+      <div class="balance-item">
+        <span>Left</span>
+        <span id="left">0</span>
+      </div>
+    </div>
+
+    <div class="month-selector">
+      <button>&lt;</button>
+      <span id="month-year"></span>
+      <button>&gt;</button>
+    </div>
+
+    <div class="days" id="days-container"></div>
+
+    <div class="progress-circle">
+      <div class="circle">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" class="bg" />
+          <circle id="progress-bar" cx="60" cy="60" r="54" class="progress" />
+        </svg>
+        <div class="percent" id="percent-text">0%</div>
+      </div>
+    </div>
+
+    <div class="expenses" id="expense-list">
+      <div class="expense-add" onclick="addExpensePopup()">
+        <span>+</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('service-worker.js')
+        .then(reg => console.log('Service Worker registered:', reg))
+        .catch(err => console.error('Service Worker registration failed:', err));
+    });
+  }
+</script>
+
+</body>
+</html>
